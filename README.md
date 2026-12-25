@@ -1,3 +1,34 @@
+# E-Bank — Parcours de crédit
+
+[Installation, comptes de démonstration, architecture MCP et scénarios vidéo](EBANK.md) · [Résultats des tests](PROGRESS.md)
+
+## Parcours E-Bank
+
+L'objectif est de déposer un crédit depuis Angular ou Telegram avec une identité vérifiée, puis de suivre sa décision et sa trace Kafka. Le projet conserve les six services historiques et le client Angular 19. Les nouveaux profils Spring Boot 4.1.1 utilisent Java 21 et Spring Cloud 2025.1.3. Les services du catalogue ne sont pas nécessaires à la démonstration bancaire.
+
+- [Architecture et sept diagrammes Mermaid](docs/ARCHITECTURE.md)
+- [Contrats HTTP, sécurité et outils MCP](docs/API.md)
+- [Matrice des exigences A à I](docs/REQUIREMENTS_TRACEABILITY.md)
+- [Tests reproductibles et résultats](docs/TESTS.md)
+- [Déroulé de la démonstration](docs/DEMO_VIDEO.md)
+- [Questions de soutenance](docs/QUESTIONS_REPONSES.md)
+
+### Démarrage local
+
+Garder les variables de .env.example dans le fichier privé .env. AI_PROVIDER vaut gemini. GEMINI_MODEL peut rester vide pour sélectionner gemini-flash-lite-latest. Le bot utilise GEMINI_API_KEY, TELEGRAM_BOT_TOKEN et le compte de démonstration FatimazahraEBankBot. Les mots de passe du [guide local](EBANK.md) sont fictifs.
+
+```powershell
+.\scripts\check-environment.ps1
+.\build-bank.ps1
+.\start.ps1
+.\scripts\health-check.ps1
+.\start.ps1 bot
+```
+
+Ouvrir [Angular](http://localhost:4200/bank) et [Keycloak](http://localhost:18080/realms/E-Bank/.well-known/openid-configuration). Arrêter uniquement cette pile avec `.\scripts\stop.ps1`. Au premier démarrage, attendre l'import du realm et la découverte des services. Un 502 peut précéder la disponibilité de Gateway, puis un 503 celle des instances Eureka. Vérifier les états avec `docker compose --env-file .env --env-file .env.bank ps -a`. Conserver .env.bank avec le volume PostgreSQL.
+
+Le dossier bank contient les profils crédit, notification et audit. Le dossier infra fournit l'import Keycloak, les bases, Nginx et la configuration native. Le dossier bot contient le client Telegram et le serveur MCP. [Spring AI 2.0](https://docs.spring.io/spring-ai/reference/2.0/getting-started.html) accepte Spring Boot 4.1. Le choix de conserver le bot Python 3.11 déjà en développement permet de réutiliser les SDK Google Gen AI, Telegram et MCP sans ajouter une JVM. Les captures réelles anonymisées pourront être placées dans docs/screenshots/.
+
 #  Plateforme E-Commerce Microservices
 
 **Projet académique — Master SDIA**

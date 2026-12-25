@@ -26,3 +26,6 @@ Test MCP réussi après deux échecs 410 lors des essais concurrents. Identifian
 Quatre contrôles supplémentaires sur le gestionnaire Telegram réussis avec transport simulé (tests/conversation.py). Les traces des tests navigateur sont limitées après constat que les exceptions Playwright pouvaient inclure les en-têtes de la session de démonstration.
 Parcours étendu réussi via tests/telegram_mcp.py avec Gemini réel en français et darija, clics simulés, confirmation répétée et services Docker réels. Quatre tests simulés distincts réussis dans tests/conversation.py.
 Reprise et rejeu réussis après correction de Compose. Vérification indépendante avec tests/check_replay.py réussie, un exemplaire du même événement par base.
+
+Scénario F réussi après reprise. tests/recovery.py puis tests/check_replay.py ont confirmé la déduplication dans les bases des deux consommateurs après acquittement Kafka.
+Guide vidéo, sept diagrammes Mermaid, SVG, matrice A à I et projet de Pull Request rédigés. Validation Telegram depuis un téléphone encore requise.
