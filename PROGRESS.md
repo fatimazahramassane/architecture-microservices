@@ -14,3 +14,4 @@ Kafka. Compilation et tests unitaires Java réussis. Rejeu et reprise à vérifi
 - tests/ai.py vérifie initialize, tools/list, tools/call et le refus sans confirmation sur le vrai SDK MCP. Extraction Gemini vérifiée pour 50 000 DH sur 24 mois avec gemini-flash-lite-latest.
 - Compose validé avec config -q, volume Kafka corrigé et démarrage des conteneurs lancé. Vérifications de bout en bout en cours.Exclusions vérifiées avec git check-ignore pour les environnements, les caches Python et Angular, node_modules et target.
 npm run build réussi. Avertissements sur le budget initial de 500 ko et quatre sélecteurs Bootstrap.
+Six tests Python réussis. Telegram getMe et extraction Gemini via tests/ai.py réussis. Initialisation MCP, liste des outils et refus sans confirmation validés. Aucun message Telegram envoyé.
