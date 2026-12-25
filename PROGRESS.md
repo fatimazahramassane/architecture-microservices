@@ -3,3 +3,4 @@ Inventaire terminé. Branche dédiée créée. Six services Spring, Angular 19, 
 
 ## Validation du dépôt de crédit
 Java 21, mvn -B -ntp -f bank/pom.xml test. DepositValidationTest a réussi ses trois tests, sans erreur ni exclusion. Les contrôles HTTP et les traitements distribués restent à vérifier.
+Contrats de crédit et contraintes Jakarta validés. Compilation propre du module local sous Java 21, quatre tests réussis dont trois sur le dépôt.
