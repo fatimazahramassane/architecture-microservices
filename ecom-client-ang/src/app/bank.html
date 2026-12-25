@@ -1,0 +1,67 @@
+<header><strong>E-Bank</strong><span>Crédits particuliers</span>
+<button *ngIf="auth.authenticated" (click)="auth.logout()">Déconnexion</button></header>
+<main>
+<p role="alert" *ngIf="error">{{error}}</p>
+<p *ngIf="busy || !ready">Chargement en cours…</p>
+<section *ngIf="ready && !auth.authenticated">
+<h1>Votre espace crédit</h1><p>Déposez et suivez vos demandes en toute simplicité.</p>
+<button (click)="auth.login()">Se connecter</button></section>
+<ng-container *ngIf="auth.authenticated">
+<small>{{advisor?'ESPACE CONSEILLER':'ESPACE CLIENT'}}</small>
+<h1>{{advisor?'Tableau de bord':page}}</h1>
+<nav>
+<button (click)="go('Accueil')">Mes dossiers</button>
+<ng-container *ngIf="!advisor">
+<button (click)="go('Nouvelle demande')">Nouvelle demande</button>
+<button (click)="go('Notifications')">Notifications ({{unread}})</button>
+<button (click)="go('Telegram')">Telegram</button>
+</ng-container>
+<button (click)="refresh()">Actualiser</button></nav>
+<p class="ACCEPTED" *ngIf="notice">{{notice}}</p>
+<ng-container *ngIf="advisor">
+<nav><label>Du <input type="date" [(ngModel)]="from"></label>
+<label>Au <input type="date" [(ngModel)]="to"></label><button (click)="refresh()">Appliquer</button></nav>
+<div class="metrics"><article *ngFor="let k of ['PENDING','ACCEPTED','REFUSED']">
+{{labels[k]}}<b [class]="k">{{stats[k.toLowerCase()] ?? '—'}}</b></article>
+<article>Délai moyen<b>{{stats.seconds==null?'—':stats.seconds+' s'}}</b></article></div>
+<nav><input placeholder="Référence" [(ngModel)]="query">
+<select [(ngModel)]="status"><option value="">Tous les statuts</option>
+<option *ngFor="let s of labels|keyvalue" [value]="s.key">{{s.value}}</option></select>
+<select [(ngModel)]="channel"><option value="">Tous les canaux</option>
+<option value="ANGULAR">Angular</option><option value="TELEGRAM">Telegram</option></select></nav>
+</ng-container>
+<section *ngIf="page==='Nouvelle demande'">
+<form *ngIf="!draft" #f="ngForm" (ngSubmit)="review()">
+<label>Montant en DH<input type="number" name="amount" required min="0.01" step="0.01" [(ngModel)]="amount"></label>
+<label>Durée en mois<input type="number" name="months" required min="1" [(ngModel)]="duration"></label>
+<button [disabled]="f.invalid || (duration || 0)%1!==0">Vérifier</button></form>
+<div *ngIf="draft"><h2>Récapitulatif</h2><p>{{draft.amount}} DH sur {{draft.durationMonths}} mois</p>
+<button [disabled]="busy" (click)="submit()">Confirmer le dépôt</button>
+<button (click)="draft=null">Modifier</button></div></section>
+<section *ngIf="page==='Telegram'"><h2>Associer mon compte Telegram</h2>
+<p>{{linked?'Compte associé':'Compte non associé'}}</p>
+<button (click)="link()">{{linked?'Dissocier':'Créer un lien à usage unique'}}</button>
+<a *ngIf="url" [href]="url" target="_blank" rel="noreferrer">Ouvrir Telegram et démarrer le bot (5 min)</a></section>
+<section *ngIf="page==='Notifications'">
+<p *ngIf="!alerts.length">Aucune notification</p>
+<article *ngFor="let a of alerts">{{a.message}} · {{a.reference}} · {{a.reason}}
+<button *ngIf="!a.seen" (click)="read(a.id)">Marquer comme lue</button></article></section>
+<section *ngIf="page==='Accueil'">
+<h2>Demandes de crédit</h2>
+<p *ngIf="!busy && !filtered.length">Aucune demande à afficher</p>
+<button class="rowitem" *ngFor="let r of filtered" (click)="show(r)">
+<span>{{r.reference}}<br>{{r.createdAt|date:'dd/MM/yyyy HH:mm'}} · {{r.channel|titlecase}}</span>
+<strong>{{r.amount}} DH · {{r.durationMonths}} mois</strong><strong [class]="r.status">{{labels[r.status]}}</strong></button>
+</section>
+<section *ngIf="selected as r"><h2>Détail du dossier</h2>
+<p>{{r.reference}} · {{r.channel|titlecase}} · {{r.amount}} DH sur {{r.durationMonths}} mois</p>
+<p>{{labels[r.status]}} {{r.reason}} {{r.decidedAt|date:'dd/MM/yyyy HH:mm'}}</p>
+<div *ngIf="advisor && r.status==='PENDING'">
+<label>Motif obligatoire<textarea maxlength="500" [(ngModel)]="reason"></textarea></label>
+<button [disabled]="busy||!reason.trim()" (click)="decide('ACCEPTED')">Accepter</button>
+<button class="reject" [disabled]="busy||!reason.trim()" (click)="decide('REFUSED')">Refuser</button></div>
+<ng-container *ngIf="advisor"><h2>Journal d’audit</h2>
+<p *ngIf="!history.length">En attente des événements</p>
+<article *ngFor="let e of history">{{e.timestamp|date:'dd/MM/yyyy HH:mm:ss'}} · {{e.channel|titlecase}} ·
+{{e.status==='PENDING'?'Dépôt':labels[e.status]}} {{e.reason}}<br>Acteur {{e.actor}}</article></ng-container>
+</section></ng-container></main>
