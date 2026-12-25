@@ -6,3 +6,4 @@ Java 21, mvn -B -ntp -f bank/pom.xml test. DepositValidationTest a réussi ses t
 Contrats de crédit et contraintes Jakarta validés. Compilation propre du module local sous Java 21, quatre tests réussis dont trois sur le dépôt.
 Dialogue Telegram local. Trois tests réussis avec python -B -m unittest discover -s bot -p test_confirmation.py -v. Le transport Telegram et MCP restent à vérifier.
 Crédit, association et décision. Quatre tests Java réussis après séparation du service métier et du dépôt JDBC. Autorisations HTTP à valider en intégration.
+Kafka. Compilation et tests unitaires Java réussis. Rejeu et reprise à vérifier en environnement Docker.
