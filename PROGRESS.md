@@ -16,3 +16,4 @@ Kafka. Compilation et tests unitaires Java réussis. Rejeu et reprise à vérifi
 npm run build réussi. Avertissements sur le budget initial de 500 ko et quatre sélecteurs Bootstrap.
 Six tests Python réussis. Telegram getMe et extraction Gemini via tests/ai.py réussis. Initialisation MCP, liste des outils et refus sans confirmation validés. Aucun message Telegram envoyé.
 gateway-service testé avec Maven et Java 21, un test de contexte réussi.
+Configuration Compose validée. Scripts PowerShell analysés et check-environment exécuté. Premier test Chrome bloqué au démarrage de Keycloak.
