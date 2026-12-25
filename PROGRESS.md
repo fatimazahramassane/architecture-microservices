@@ -22,3 +22,6 @@ Configuration Compose validée. Scripts PowerShell analysés et check-environmen
 Après redéploiement, le dossier inconnu retourne 404 et les entrées invalides 400. Scripts analysés, sélection des services vérifiée, arrêt automatique avant reconstruction non exécuté.
 Chrome réel et services Docker. Dépôt Angular, validations HTTP, isolement des clients, décision, statistiques, filtre, événements et lecture de notification réussis après reprise.
 Test MCP réussi après deux échecs 410 lors des essais concurrents. Identifiant Telegram fictif, expiration, code consommé, abandon du brouillon, confirmation répétée, suivi réel, visibilité Angular, décision et compteurs vérifiés.
+
+Quatre contrôles supplémentaires sur le gestionnaire Telegram réussis avec transport simulé (tests/conversation.py). Les traces des tests navigateur sont limitées après constat que les exceptions Playwright pouvaient inclure les en-têtes de la session de démonstration.
+Parcours étendu réussi via tests/telegram_mcp.py avec Gemini réel en français et darija, clics simulés, confirmation répétée et services Docker réels. Quatre tests simulés distincts réussis dans tests/conversation.py.
