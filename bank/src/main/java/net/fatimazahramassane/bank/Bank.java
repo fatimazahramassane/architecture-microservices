@@ -33,6 +33,7 @@ public class Bank {
         return http.csrf(c->c.disable())
             .sessionManagement(s->s.sessionCreationPolicy(org.springframework.security.config.http.SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(a->a
+                .dispatcherTypeMatchers(jakarta.servlet.DispatcherType.ERROR).permitAll()
                 .requestMatchers("/actuator/health").permitAll()
                 .requestMatchers("/internal/**").hasAuthority("BOT")
                 .requestMatchers("/api/advisor/**","/api/audit/**").hasAuthority("ADVISOR")

@@ -12,8 +12,11 @@ Kafka. Compilation et tests unitaires Java réussis. Rejeu et reprise à vérifi
 - Compilation Java 21 des quatre JAR et compilation Angular 19 réussies. Avertissements Angular sur le budget initial et quatre sélecteurs Bootstrap.
 - 4 tests Java et 6 tests Python réussis.
 - tests/ai.py vérifie initialize, tools/list, tools/call et le refus sans confirmation sur le vrai SDK MCP. Extraction Gemini vérifiée pour 50 000 DH sur 24 mois avec gemini-flash-lite-latest.
-- Compose validé avec config -q, volume Kafka corrigé et démarrage des conteneurs lancé. Vérifications de bout en bout en cours.Exclusions vérifiées avec git check-ignore pour les environnements, les caches Python et Angular, node_modules et target.
+- Compose validé avec config -q, volume Kafka corrigé et démarrage des conteneurs lancé. Vérifications de bout en bout en cours.
+
+Exclusions vérifiées avec git check-ignore pour les environnements, les caches Python et Angular, node_modules et target.
 npm run build réussi. Avertissements sur le budget initial de 500 ko et quatre sélecteurs Bootstrap.
 Six tests Python réussis. Telegram getMe et extraction Gemini via tests/ai.py réussis. Initialisation MCP, liste des outils et refus sans confirmation validés. Aucun message Telegram envoyé.
 gateway-service testé avec Maven et Java 21, un test de contexte réussi.
 Configuration Compose validée. Scripts PowerShell analysés et check-environment exécuté. Premier test Chrome bloqué au démarrage de Keycloak.
+Après redéploiement, le dossier inconnu retourne 404 et les entrées invalides 400. Scripts analysés, sélection des services vérifiée, arrêt automatique avant reconstruction non exécuté.
