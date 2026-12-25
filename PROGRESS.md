@@ -21,3 +21,4 @@ gateway-service testé avec Maven et Java 21, un test de contexte réussi.
 Configuration Compose validée. Scripts PowerShell analysés et check-environment exécuté. Premier test Chrome bloqué au démarrage de Keycloak.
 Après redéploiement, le dossier inconnu retourne 404 et les entrées invalides 400. Scripts analysés, sélection des services vérifiée, arrêt automatique avant reconstruction non exécuté.
 Chrome réel et services Docker. Dépôt Angular, validations HTTP, isolement des clients, décision, statistiques, filtre, événements et lecture de notification réussis après reprise.
+Test MCP réussi après deux échecs 410 lors des essais concurrents. Identifiant Telegram fictif, expiration, code consommé, abandon du brouillon, confirmation répétée, suivi réel, visibilité Angular, décision et compteurs vérifiés.
