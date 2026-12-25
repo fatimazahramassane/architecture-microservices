@@ -7,3 +7,9 @@ Contrats de crédit et contraintes Jakarta validés. Compilation propre du modul
 Dialogue Telegram local. Trois tests réussis avec python -B -m unittest discover -s bot -p test_confirmation.py -v. Le transport Telegram et MCP restent à vérifier.
 Crédit, association et décision. Quatre tests Java réussis après séparation du service métier et du dépôt JDBC. Autorisations HTTP à valider en intégration.
 Kafka. Compilation et tests unitaires Java réussis. Rejeu et reprise à vérifier en environnement Docker.
+
+## Vérifications complémentaires
+- Compilation Java 21 des quatre JAR et compilation Angular 19 réussies. Avertissements Angular sur le budget initial et quatre sélecteurs Bootstrap.
+- 4 tests Java et 6 tests Python réussis.
+- tests/ai.py vérifie initialize, tools/list, tools/call et le refus sans confirmation sur le vrai SDK MCP. Extraction Gemini vérifiée pour 50 000 DH sur 24 mois avec gemini-flash-lite-latest.
+- Compose validé avec config -q, volume Kafka corrigé et démarrage des conteneurs lancé. Vérifications de bout en bout en cours.Exclusions vérifiées avec git check-ignore pour les environnements, les caches Python et Angular, node_modules et target.

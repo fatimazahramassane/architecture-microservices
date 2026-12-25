@@ -48,3 +48,12 @@ build/
 .env
 .env.*
 !.env.example
+
+# Caches et environnements locaux
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.angular/
+*.log
