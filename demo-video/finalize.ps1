@@ -11,7 +11,10 @@ $inputs = @()
 $filters = @()
 for ($index=0; $index -lt $segments.Count; $index++) {
     $inputs += @('-i', $segments[$index].FullName)
-    $filters += "[$index:v:0]setpts=PTS-STARTPTS,fps=30,scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1[v$index]"
+    $chain = "setpts=PTS-STARTPTS,fps=30"
+    if ($segments[$index].Name -eq '02_telegram.ts') { $chain += ',delogo=x=1280:y=950:w=150:h=80:show=0' }
+    $chain += ',scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1'
+    $filters += "[${index}:v:0]$chain[v$index]"
 }
 $concatInputs = (@(0..($segments.Count-1) | ForEach-Object { "[v$_]" }) -join '')
 $filters += "$concatInputs" + "concat=n=$($segments.Count):v=1:a=0[outv]"
@@ -19,8 +22,8 @@ $filterGraph = $filters -join ';'
 $joined = Join-Path $sequenceDir 'joined.mkv'
 & $ffmpeg -hide_banner -y @inputs -filter_complex $filterGraph -map '[outv]' -c:v libx264 -preset fast -crf 19 -pix_fmt yuv420p $joined
 if ($LASTEXITCODE) { throw 'Assemblage des séquences originales impossible.' }
-& $ffmpeg -hide_banner -y -i $joined -vf "subtitles='$subtitles':force_style='FontName=Arial,FontSize=24,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=2,Shadow=1,Alignment=2,MarginV=34'" -c:v libx264 -preset medium -crf 21 -pix_fmt yuv420p -movflags +faststart -an $output
+& $ffmpeg -hide_banner -y -i $joined -vf "subtitles='$subtitles':force_style='FontName=Arial,FontSize=16,PrimaryColour=&H00FFFFFF,BackColour=&H90000000,BorderStyle=3,Outline=0,Shadow=0,Alignment=2,MarginV=28'" -c:v libx264 -preset medium -crf 21 -pix_fmt yuv420p -movflags +faststart -an $output
 if ($LASTEXITCODE) { throw 'Assemblage sous-titré impossible. Vérifier libass et les horaires SRT.' }
-& $ffmpeg -hide_banner -i $output -f null NUL 2>&1 | Select-String 'Video:|Duration:' | ForEach-Object { $_.Line }
+& $ffmpeg -hide_banner -v error -xerror -i $output -f null NUL
 if ($LASTEXITCODE) { throw 'Vérification FFmpeg échouée.' }
 Write-Output "MP4 créé : $output"

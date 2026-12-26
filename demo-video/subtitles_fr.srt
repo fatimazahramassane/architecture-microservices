@@ -1,63 +1,73 @@
-1
-00:00:00,000 --> 00:00:08,000
+﻿1
+00:00:00,000 --> 00:00:10,400
 E-Bank — Architecture Microservices
+MASSANE Fatima-Zahra · Master SDIA · ENSET Mohammedia
+Encadré par Pr. Mohamed Youssfi
 
 2
-00:00:03,000 --> 00:00:12,000
-MASSANE Fatima-Zahra · Master SDIA · ENSET Mohammedia
+00:00:10,500 --> 00:00:15,200
+Le client s’authentifie avec Keycloak,
+puis confirme une demande de crédit Angular.
 
 3
-00:00:07,000 --> 00:00:15,000
-Encadré par le Pr. Mohamed Youssfi
+00:00:15,250 --> 00:00:19,100
+Le backend génère une référence réelle
+et enregistre la demande en attente.
 
 4
-00:00:15,000 --> 00:00:40,000
-Services réels : Angular · Keycloak · Gateway · crédit · Kafka · notifications · audit
+00:00:19,200 --> 00:00:38,000
+Gemini comprend la demande Telegram :
+50 000 DH sur 24 mois.
 
 5
-00:00:40,000 --> 00:01:15,000
-Séquence 2 · Dépôt Angular authentifié. Confirmation explicite et référence réelle.
+00:00:38,050 --> 00:00:55,000
+Le bot récapitule le crédit et attend
+la confirmation explicite du client.
 
 6
-00:01:15,000 --> 00:02:45,000
-Séquence 3 · Association Telegram à usage unique, Gemini, confirmation et outil MCP.
+00:00:55,050 --> 00:01:12,000
+Après confirmation, MCP appelle credit-service.
+La référence provient du backend.
 
 7
-00:02:45,000 --> 00:04:30,000
-Le chatbot retourne une référence réelle. Angular affiche la même demande.
+00:01:12,050 --> 00:01:31,000
+La demande Telegram apparaît dans Angular.
+/status consulte les demandes via le vrai serveur MCP.
 
 8
-00:04:30,000 --> 00:06:15,000
-Séquence 4 · Tableau conseiller, compteurs backend, délai moyen et filtre par période.
+00:01:31,050 --> 00:01:50,000
+/status affiche les demandes et leurs statuts réels
+pour le compte Telegram associé.
 
 9
-00:06:15,000 --> 00:07:30,000
-Le conseiller décide avec un motif obligatoire. Une décision ne peut être modifiée.
+00:01:50,050 --> 00:01:56,000
+Connexion conseiller avec le rôle advisor1.
 
 10
-00:07:30,000 --> 00:08:45,000
-Séquence 5 · Kafka conserve les événements pendant l’arrêt du consommateur.
+00:01:56,050 --> 00:02:10,700
+Le conseiller accepte le dossier Telegram
+et refuse le dossier Angular avec un motif.
 
 11
-00:08:45,000 --> 00:10:00,000
-Au redémarrage, notification et audit consomment l’événement. Le rejeu ne crée pas de doublon.
+00:02:18,000 --> 00:02:22,250
+Le dashboard affiche les statistiques réelles :
+une demande en attente, une acceptée et une refusée.
 
 12
-00:10:00,000 --> 00:11:15,000
-Séquence 6 · Requête sans jeton refusée, rôles serveur et isolation des demandes.
+00:02:29,000 --> 00:02:32,700
+Le journal d’audit présente le dépôt,
+la décision, l’acteur, le canal et le motif.
 
 13
-00:11:15,000 --> 00:12:15,000
-Une conversation annulée avant confirmation ne crée aucun crédit.
+00:02:38,300 --> 00:02:40,200
+Les notifications de décision sont consultables par le client.
 
 14
-00:12:15,000 --> 00:13:15,000
-Séquence 7 · Journal d’audit : acteurs, canaux, statuts, motifs et dates.
+00:02:40,250 --> 00:02:50,000
+Kafka conserve les événements publiés ;
+les groupes notification-v1 et audit-v1 sont actifs.
 
 15
-00:13:15,000 --> 00:14:00,000
-Séquence 8 · /status appelle get_my_credit_requests sur le vrai serveur MCP.
-
-16
-00:14:00,000 --> 00:14:30,000
-Architecture distribuée · sécurité Keycloak · Kafka · Gemini · MCP · idempotence
+00:02:50,050 --> 00:03:01,200
+Les eventId restent uniques. Le rejeu idempotent
+avait déjà été validé ; il n’est pas relancé ici.

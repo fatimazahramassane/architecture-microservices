@@ -14,11 +14,6 @@ $pidFile = Join-Path $root 'target/demo-video-capture.pid'
 if (Test-Path $output) { throw 'Cette séquence existe déjà.' }
 if (Test-Path $pidFile) { throw 'Une capture précédente est encore déclarée. Lancer stop-capture.ps1.' }
 if ($Telegram) {
-    Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; public static class ForegroundWindow { [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow(); [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint processId); }'
-    [uint32]$foregroundId = 0
-    [void][ForegroundWindow]::GetWindowThreadProcessId([ForegroundWindow]::GetForegroundWindow(), [ref]$foregroundId)
-    $foregroundProcess = Get-Process -Id $foregroundId -ErrorAction SilentlyContinue
-    if (!$foregroundProcess -or $foregroundProcess.ProcessName -ne 'Telegram') { throw 'Ouvrir Telegram Desktop et le chat E-Bank Assistant au premier plan, puis relancer la capture.' }
     $ffmpegArgs = @('-hide_banner','-loglevel','error','-f','gdigrab','-framerate','20','-draw_mouse','1','-offset_x','480','-offset_y','25','-video_size','600x700','-i','desktop','-vf','scale=900:1050:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1','-c:v','libx264','-preset','ultrafast','-crf','23','-pix_fmt','yuv420p','-f','mpegts',$output)
 } else {
     Write-Output 'La capture du bureau entier n’est pas utilisée pour les séquences sensibles.'

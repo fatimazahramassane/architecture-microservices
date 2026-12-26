@@ -1,16 +1,37 @@
-# Enregistrement de démonstration E-Bank
+# Démonstration vidéo E-Bank
 
-Les sources de capture et le MP4 final restent sur le poste et sont exclus de Git. Chrome est enregistré par Playwright. Telegram Desktop est capturé uniquement dans une région de l’écran correspondant au chat du bot. Le script refuse de démarrer si Telegram n’est pas au premier plan. FFmpeg portable provient de `target/qa-python` via `imageio-ffmpeg`.
+## Livrable local
 
-## Enregistrement
+Le fichier `EBank_Demonstration_Massane_FatimaZahra.mp4` est le montage final des captures réelles présentes dans `sequences/`. Il est exporté en H.264, 1920 × 1080, 30 images/s, avec des sous-titres français et sans piste audio. `narration_fr.txt` fournit le texte de narration à lire séparément ; aucune voix de synthèse n’est intégrée.
 
-1. Démarrer le projet et le bot avec `./start.ps1`, puis `./start.ps1 bot`. Vérifier `./scripts/health-check.ps1`.
-2. Pour le titre et les parcours Angular, lancer `python -B demo-video/record_browser.py --name 01_client`. Exécuter le dépôt Angular réel, vérifier la référence et arrêter avec Ctrl+C dans la console. Le clip est `demo-video/sequences/01_client.webm`.
-3. Pour l’échange Telegram réel, afficher Telegram Desktop et le chat E-Bank Assistant au premier plan. Lancer `./demo-video/start-capture.ps1 -Name 02_telegram -Telegram`. Montrer le vrai parcours puis arrêter avec `./demo-video/stop-capture.ps1`. Le flux MPEG-TS local reste lisible après l’arrêt.
-4. Pour le conseiller, lancer `python -B demo-video/record_browser.py --name 03_conseiller`, se connecter avec `advisor1`, montrer les statistiques et traiter des demandes avec motif. Arrêter avec Ctrl+C.
-5. Ajouter les séquences réelles manquantes sous des noms ordonnés (`04_kafka.ts`, `05_securite.webm`, etc.). Ne montrer ni secrets, ni conversations sans lien avec le bot, ni QR de connexion.
-6. Ajuster les horaires de `subtitles_fr.srt` à la durée réelle, puis lancer `./demo-video/finalize.ps1`.
+Les enregistrements et le MP4 restent locaux et sont exclus de Git. Ils ne doivent pas être poussés sur GitHub.
 
-## Sortie
+## Reproduire le montage
 
-Le MP4 final est sous-titré, exporté en 1920×1080 et sans musique. `narration_fr.txt` contient le texte d’accompagnement. Les fichiers vidéo originaux et les captures d’écran sont conservés localement. Ne publier aucun clip de démonstration sur GitHub.
+Depuis la racine du dépôt, installer les dépendances Python de validation déjà prévues dans `target/qa-python`, puis exécuter :
+
+```powershell
+python -B demo-video/record_scenarios.py --help
+./demo-video/finalize.ps1
+```
+
+Le script final assemble les fichiers vidéo `.webm`, `.mkv` et `.ts` de `demo-video/sequences/`, applique les sous-titres de `subtitles_fr.srt` et vérifie le décodage du MP4 produit.
+
+## Captures réelles présentes
+
+- `00_intro.webm` : titre et diagramme d’architecture du projet.
+- `01_client_confirmation.webm` : authentification client et dépôt Angular.
+- `02_telegram.ts` : échange réel avec le bot, confirmation du crédit et commande `/status` réussie.
+- `03_conseiller.webm` : connexion conseiller, acceptation et refus avec motifs.
+- `03_dashboard_current.webm` : compteurs et demandes issus du backend.
+- `03_journal_audit.webm` : historique réel par référence.
+- `04_notifications.webm` : notifications affichées dans l’espace client.
+- `05_kafka_audit.webm` : preuve issue des bases de données et groupes Kafka actifs.
+
+Le scénario d’arrêt, de reprise et de rejeu idempotent a été validé précédemment par les tests du projet. Il n’a pas été rejoué pendant cette capture. La vidéo montre les comptes et données de démonstration de l’application. Elle n’inclut pas d’enregistrement d’un scénario complet de sécurité ou d’abandon Telegram.
+
+## Capture de Telegram
+
+La capture doit être effectuée uniquement lorsque Telegram Desktop affiche le chat E-Bank Assistant. Démarrer avec `./demo-video/start-capture.ps1 -Name 02_telegram -Telegram`, puis arrêter proprement avec `./demo-video/stop-capture.ps1`. Le fichier MPEG-TS produit reste lisible après l’arrêt.
+
+Ne jamais capturer les secrets, d’autres conversations ou les codes de connexion. Ne pas inclure les séquences de `target/` dans le montage.

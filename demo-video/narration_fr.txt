@@ -1,17 +1,19 @@
-E-Bank, architecture microservices. Projet de MASSANE Fatima-Zahra, Master SDIA à l’ENSET Mohammedia, encadré par le professeur Mohamed Youssfi.
+E-Bank, architecture microservices.
 
-Le navigateur communique par la passerelle Spring Cloud. Keycloak vérifie l’identité et le rôle. PostgreSQL conserve les demandes et la boîte d’envoi. Kafka distribue les événements au service de notifications et au journal d’audit.
+Je suis MASSANE Fatima-Zahra, étudiante en Master SDIA à l’ENSET Mohammedia. Ce projet complémentaire est encadré par le professeur Mohamed Youssfi.
 
-Le client se connecte avec son compte de démonstration, saisit le montant et la durée, puis confirme le récapitulatif. Le service génère une référence et place la demande en attente.
+Le parcours relie Angular et Telegram au même service de crédit. Keycloak authentifie les utilisateurs. La passerelle protège les API. Le service de crédit publie ses événements Kafka ; les services indépendants de notification et d’audit les consomment.
 
-Depuis la session Angular, le client génère un code Telegram à usage unique. Le bot réel transmet ce code au service. Celui-ci vérifie le code et associe Telegram au sujet Keycloak du client.
+Dans l’espace client, client1 s’authentifie, renseigne un montant de vingt mille dirhams sur douze mois, vérifie le récapitulatif et confirme. Le backend crée la demande, attribue sa référence et l’affiche avec le statut En attente.
 
-Gemini extrait le montant et la durée de la phrase en français. Le bot présente le récapitulatif. Après confirmation, il appelle create_credit_request sur le serveur MCP par stdio. L’outil retourne la référence du dossier réellement enregistré. get_my_credit_requests fournit le suivi du compte associé.
+Le bot Telegram réel reçoit une demande de cinquante mille dirhams sur vingt-quatre mois. Gemini extrait les deux paramètres. Le bot demande une confirmation explicite avant d’appeler l’outil create_credit_request du serveur MCP. La référence affichée est celle retournée par le service de crédit. Le même dossier se retrouve dans l’espace Angular du client.
 
-Le conseiller consulte les demandes, les compteurs backend et le délai moyen. Il filtre la période puis accepte ou refuse un dossier avec un motif. Une seconde décision est refusée.
+La commande slash status appelle le second outil MCP, get_my_credit_requests. Le bot présente les statuts réellement retournés par l’application. Une première réponse indisponible apparaît dans l’historique ; le nouvel appel aboutit et affiche les demandes du compte associé.
 
-Les événements de création et de décision sont écrits dans une outbox PostgreSQL, puis publiés dans Kafka. Après l’arrêt du consommateur, il reçoit les événements à son redémarrage. Leur rejeu conserve le même eventId. Les contraintes uniques empêchent les doublons.
+Dans l’espace advisor1, les statistiques sont calculées à partir des demandes enregistrées. Le conseiller filtre la période, accepte le dossier Telegram avec un motif et refuse le dossier Angular avec un autre motif. Le tableau actualisé montre une demande en attente, une acceptée et une refusée, ainsi que le délai moyen calculé par le backend.
 
-Le serveur vérifie les rôles et la propriété. Le client ne peut pas consulter les demandes d’un autre client ni ouvrir le tableau conseiller. Les appels sans authentification sont refusés.
+Le journal d’audit restitue les événements de dépôt et de décision par référence. Il conserve le canal, les dates, l’acteur et le motif. Le client retrouve les notifications créées à la suite des décisions.
 
-Le journal d’audit conserve la création et la décision avec leur acteur, canal, statut, motif et horodatage. E-Bank réunit Angular, Keycloak, Spring, PostgreSQL, Kafka, Gemini et MCP. Les références visibles sont celles produites par les services.
+La page Kafka est construite à partir d’une lecture réelle de l’outbox, des bases notification et audit, et des groupes consommateurs actifs. Les vingt-cinq événements outbox ont été publiés. Les onze notifications et vingt-cinq entrées d’audit possèdent des identifiants d’événement uniques. Le scénario d’arrêt, de reprise et de rejeu sans doublon avait déjà été validé ; il n’est pas relancé pendant cet enregistrement.
+
+E-Bank réunit ainsi une interface Angular, l’authentification Keycloak, des services distribués, Kafka, Gemini et un véritable serveur MCP. Le parcours de crédit garde la même identité et la même référence, quel que soit le canal de dépôt.
