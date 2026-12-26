@@ -1,268 +1,168 @@
-#  Plateforme E-Commerce Microservices
+<div align="center">
 
-**Projet académique — Master SDIA**
+# E-Bank
 
----
+### Plateforme de demandes de crédit sur une architecture microservices
 
-##  Informations du projet
+**MASSANE Fatima-Zahra**<br>
+Master SDIA — ENSET Mohammedia<br>
+Encadré par **Pr. Mohamed Youssfi**
 
-| **Élément** | **Détail** |
-|-------------|------------|
-| **Réalisatrice** | Fatimazahra Massane |
-| **Niveau** | Master SDIA (Systèmes Distribués et Intelligence Artificielle) |
-| **Période** | Octobre 2026 |
-| **Technologies** | Java 17, Spring Boot 3.x, Spring Cloud, Angular 19 |
-| **Architecture** | Microservices distribués |
+</div>
 
 ---
 
-##  Objectifs du projet
+## Présentation
 
-Développement d'une application e-commerce complète basée sur une **architecture microservices** mettant en œuvre :
+E-Bank prolonge le dépôt pédagogique `architecture-microservices` avec un parcours de crédit sécurisé. Un client peut créer et suivre ses demandes depuis l’application Angular ou le bot Telegram. Un conseiller consulte les dossiers, prend une décision motivée et retrouve la chronologie dans le journal d’audit.
 
-- ✅ Séparation des responsabilités métier par service
-- ✅ Communication interservices avec OpenFeign
-- ✅ Découverte automatique des services (Eureka)
-- ✅ Routage centralisé (Spring Cloud Gateway)
-- ✅ Configuration externalisée (Config Server)
-- ✅ Interface utilisateur moderne (Angular)
+Les deux canaux s’appuient sur le même service de crédit, la même identité Keycloak et les mêmes événements Kafka. Le bot utilise Gemini pour comprendre le texte et un serveur MCP réel pour appeler les outils métier après confirmation explicite.
 
----
+## Aperçu de l’application
 
-##  Architecture technique
+### Architecture
 
-### Vue d'ensemble
+![Schéma de l’architecture E-Bank](docs/architecture.svg)
 
-┌─────────────────────────────────────────────────────────────┐
-│                    CLIENT ANGULAR (4200)                     │
-└─────────────────────────┬───────────────────────────────────┘
-                          │
-                          ▼
-┌─────────────────────────────────────────────────────────────┐
-│              SPRING CLOUD GATEWAY (8888)                     │
-│         Point d'entrée unique de l'application               │
-└─────┬──────────────┬──────────────┬──────────────┬──────────┘
-      │              │              │              │
-      ▼              ▼              ▼              ▼
-┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────────────┐
-│ Customer │  │Inventory │  │ Billing  │  │  Config Server   │
-│  (8081)  │  │  (8082)  │  │  (8083)  │  │     (9999)       │
-└────┬─────┘  └────┬─────┘  └────▲─────┘  └──────────────────┘
-     │             │              │
-     └─────────────┴──────────────┘
-            OpenFeign Calls
-                          
-┌─────────────────────────────────────────────────────────────┐
-│           EUREKA DISCOVERY SERVER (8761)                     │
-│         Registre central des microservices                   │
-└─────────────────────────────────────────────────────────────┘
+### Dépôt d’un crédit côté client
 
-###  Les microservices
+Capture extraite d’une session réelle de l’application : référence backend, montant, durée et statut.
 
-#### **1. Customer Service** (Port 8081)
-Gestion des clients de la plateforme.
-- **Endpoints** : `/customers`, `/customers/{id}`
-- **Fonctionnalités** : CRUD clients, consultation des données
+![Espace client et demande de crédit](docs/screenshots/client-credit-confirmation.jpg)
 
-#### **2. Inventory Service** (Port 8082)
-Gestion du catalogue produits.
-- **Endpoints** : `/products`, `/products/{id}`
-- **Fonctionnalités** : Gestion du stock, consultation produits
+### Tableau de bord conseiller
 
-#### **3. Billing Service** (Port 8083)
-Gestion des factures et transactions.
-- **Endpoints** : `/bills`, `/bills/{id}`, `/bills/full`
-- **Fonctionnalités** : 
-  - Création de factures
-  - Association client/produits
-  - Communication avec Customer et Inventory via **OpenFeign**
+Les compteurs et le délai de traitement sont chargés depuis le backend.
 
-#### **4. Discovery Service** (Port 8761)
-**Eureka Server** — Enregistrement et découverte des services.
-- Interface web : `http://localhost:8761`
-- Surveillance de la santé des instances
+![Tableau de bord conseiller E-Bank](docs/screenshots/advisor-dashboard.jpg)
 
-#### **5. Gateway Service** (Port 8888)
-**Spring Cloud Gateway** — Routeur intelligent.
-- Routage dynamique vers les microservices
-- Load balancing intégré
-- Filtres et sécurité centralisés
+## Fonctionnalités
 
-#### **6. Config Service** (Port 9999)
-**Spring Cloud Config Server** — Configuration centralisée.
-- Externalisation des propriétés
-- Support Git pour le versioning de la configuration
-- Refresh dynamique des configurations
+### Espace client
 
-#### **7. Frontend Angular** (Port 4200)
-Interface utilisateur moderne et réactive.
-- **Framework** : Angular 19
-- **UI Library** : Bootstrap 5
-- **Communication** : HttpClient avec la Gateway
+- Connexion OpenID Connect via Keycloak.
+- Dépôt Angular avec récapitulatif et confirmation.
+- Association à usage unique du compte Telegram.
+- Consultation des demandes, statuts et notifications.
+- Dépôt par conversation Telegram après confirmation explicite.
+- Commande `/status` servie par l’outil MCP de consultation.
 
----
+### Espace conseiller
 
-##  Démarrage rapide
+- Vue des demandes des deux canaux.
+- Statistiques par période : demandes en attente, acceptées, refusées et délai moyen.
+- Recherche et filtres par référence, statut et canal.
+- Décision avec motif obligatoire.
+- Consultation du journal d’audit par référence.
+
+### Architecture événementielle et sécurité
+
+- Service de crédit avec PostgreSQL et publication via outbox transactionnelle.
+- Événements Kafka de dépôt et de décision, avec la référence comme clé.
+- Services indépendants de notification et d’audit ; déduplication par `eventId`.
+- API sécurisées par JWT, rôles `CLIENT`, `ADVISOR` et identité issue du jeton.
+- Serveur MCP en transport stdio ; l’identité et la confirmation sont contrôlées par l’application.
+- Validation des montants et durées côté bot, MCP et Credit Service.
+
+## Architecture et technologies
+
+| Composant | Technologies |
+|---|---|
+| Interface | Angular 19, TypeScript, Bootstrap 5 |
+| Authentification et rôles | Keycloak 26, OpenID Connect, OAuth 2.0, JWT |
+| Services bancaires | Java 21, Spring Boot 4.1.1, Spring Cloud 2025.1.3 |
+| Données | PostgreSQL 16, bases dédiées aux composants bancaires |
+| Événements | Apache Kafka en mode KRaft, outbox transactionnelle |
+| Assistant | Python 3.11, Google Gen AI SDK, python-telegram-bot, SDK MCP |
+| Infrastructure | Docker Compose, NGINX, Eureka, Spring Cloud Config |
+
+Le dépôt conserve aussi son socle e-commerce historique : `customer-service`, `inventory-service`, `billing-service`, `gateway-service`, `discovery-service`, `config-service` et `ecom-client-ang`. Le profil bancaire Compose lance les composants nécessaires à E-Bank.
+
+## Démarrage local
 
 ### Prérequis
 
-```bash
-# Vérifier les installations
-java -version          # JDK 17+
-mvn -version           # Maven 3.8+
-node -v                # Node.js 18+
-npm -v                 # npm 9+
+- Docker Desktop avec Docker Compose.
+- JDK 21, Maven, Node.js et npm.
+- Python 3.11 pour les outils et tests locaux.
+- Accès réseau pour télécharger les images et dépendances au premier lancement.
 
+### Configuration privée
 
- ### Installation
+Sur un nouveau clone, créer le fichier local à partir du modèle :
 
+```powershell
+Copy-Item .env.example .env
+```
 
-git clone https://github.com/fatimazahramassane/architecture-microservices.git
-cd architecture-microservices
+Renseigner localement `GEMINI_API_KEY` et `TELEGRAM_BOT_TOKEN` dans `.env`. `GEMINI_MODEL` est configurable ; le modèle par défaut est `gemini-flash-lite-latest`. Ne jamais publier `.env`, `.env.bank`, jetons ou clés. Le script de démarrage crée `.env.bank` au premier lancement ; conserver ce fichier avec le volume PostgreSQL.
 
-# 2. Compiler le backend
-mvn clean install -DskipTests
+### Compiler et lancer
 
-# 3. Installer les dépendances frontend
-cd ecom-client-ang
-npm install
+Depuis la racine du dépôt, dans PowerShell :
 
-### Lancement des services
+```powershell
+.\build-bank.ps1
+.\start.ps1
+.\scripts\health-check.ps1
+```
 
-**Ordre recommandé :**
-# Terminal 1 : Config Server
-cd config-service
-mvn spring-boot:run
+Pour démarrer aussi le bot Telegram :
 
-# Terminal 2 : Eureka Discovery
-cd discovery-service
-mvn spring-boot:run
+```powershell
+.\start.ps1 bot
+```
 
-# Terminal 3 : Customer Service
-cd customer-service
-mvn spring-boot:run
+Les interfaces disponibles sont :
 
-# Terminal 4 : Inventory Service
-cd inventory-service
-mvn spring-boot:run
+- Application E-Bank : <http://localhost:4200/bank>
+- Keycloak : <http://localhost:18080>
 
-# Terminal 5 : Billing Service
-cd billing-service
-mvn spring-boot:run
+Les comptes locaux de démonstration et les étapes détaillées figurent dans [EBANK.md](EBANK.md). Les identifiants présentés dans ce guide sont réservés à l’environnement local.
 
-# Terminal 6 : API Gateway
-cd gateway-service
-mvn spring-boot:run
+Pour arrêter les composants de cette pile :
 
-# Terminal 7 : Frontend Angular
-cd ecom-client-ang
-npm start
-### 🔍 Vérification
+```powershell
+.\scripts\stop.ps1
+```
 
-- **Eureka Dashboard** : http://localhost:8761
-- **Application Angular** : http://localhost:4200
+## Tests et démonstration
 
----
+Les commandes et résultats vérifiés sont décrits dans [docs/TESTS.md](docs/TESTS.md) et [PROGRESS.md](PROGRESS.md). Pour les scénarios manuels, la matrice de couverture et les limites connues, consulter [docs/REQUIREMENTS_TRACEABILITY.md](docs/REQUIREMENTS_TRACEABILITY.md).
 
-##  Tests et validation
+Le montage MP4 de démonstration et les sources vidéo restent locaux et ne sont pas inclus dans Git. Le déroulé est disponible dans [docs/DEMO_VIDEO.md](docs/DEMO_VIDEO.md) ; le texte de narration se trouve dans `demo-video/narration_fr.txt` sur le poste où la vidéo a été produite.
 
-### Test des endpoints
-# Customer Service
-curl http://localhost:8081/customers
+## Documentation
 
-# Inventory Service
-curl http://localhost:8082/products
+- [Guide d’installation et de démonstration](EBANK.md)
+- [Architecture détaillée et séquences](docs/ARCHITECTURE.md)
+- [API HTTP et outils MCP](docs/API.md)
+- [Exigences et traçabilité](docs/REQUIREMENTS_TRACEABILITY.md)
+- [Tests et résultats](docs/TESTS.md)
+- [Scénario vidéo](docs/DEMO_VIDEO.md)
+- [Questions de soutenance](docs/QUESTIONS_REPONSES.md)
 
-# Billing Service (avec enrichissement)
-curl http://localhost:8083/bills/1
+## Structure du dépôt
 
-# Via Gateway
-curl http://localhost:8888/customers
-curl http://localhost:8888/products
-
-### Configuration externalisée
-
-# Test Config Server
-curl http://localhost:9999/customer-service/default
-
-##  Fonctionnalités clés
-
-### Communication interservices
-- **OpenFeign** pour les appels REST déclaratifs
-- **Resilience4j** pour la tolérance aux pannes
-- Load balancing client-side avec Spring Cloud LoadBalancer
-
-### Découverte de services
-- Enregistrement automatique au démarrage
-- Health checks périodiques
-- Désenregistrement propre à l'arrêt
-
-### Configuration centralisée
-- Properties externalisées dans Git
-- Support des profils (dev, prod, test)
-- Refresh sans redémarrage (@RefreshScope)
-
----
-
-##  Structure du projet
-
+```text
 architecture-microservices/
-├── config-service/              # Config Server (9999)
-├── discovery-service/           # Eureka Server (8761)
-├── customer-service/            # Service Clients (8081)
-├── inventory-service/           # Service Produits (8082)
-├── billing-service/             # Service Factures (8083)
-├── gateway-service/             # API Gateway (8888)
-├── ecom-client-ang/             # Frontend Angular (4200)
-├── pom.xml                      # Maven Parent
-└── README.md                    # Ce fichier
-
-## ️ Stack technique
-
-| **Catégorie** | **Technologie** | **Version** |
-|---------------|-----------------|-------------|
-| Backend Framework | Spring Boot | 3.2.x |
-| Cloud | Spring Cloud | 2023.0.x |
-| Service Discovery | Netflix Eureka | Latest |
-| API Gateway | Spring Cloud Gateway | Latest |
-| Config Server | Spring Cloud Config | Latest |
-| Communication | OpenFeign | Latest |
-| Frontend | Angular | 19.x |
-| UI | Bootstrap | 5.x |
-| Build Tool | Maven | 3.8+ |
-| Language | Java | 17+ |
+├── bank/                 # Crédit, notifications et audit Spring Boot
+├── bot/                  # Bot Telegram et serveur MCP
+├── config-service/       # Configuration Spring Cloud
+├── discovery-service/    # Registre Eureka
+├── gateway-service/      # API Gateway
+├── customer-service/     # Service client historique
+├── inventory-service/    # Service catalogue historique
+├── billing-service/      # Service de facturation historique
+├── ecom-client-ang/      # Frontend Angular réutilisé
+├── infra/                # Compose, Keycloak, NGINX et configuration
+├── docs/                 # Architecture, API, tests et captures réelles
+├── scripts/              # Vérification, santé, arrêt et rejeu Kafka
+├── EBANK.md              # Guide détaillé du parcours E-Bank
+└── README.md
+```
 
 ---
 
-##  Améliorations futures
-
-- [ ] Authentification JWT avec Spring Security
-- [ ] Documentation API avec Swagger/OpenAPI
-- [ ] Tests d'intégration complets
-- [ ] Containerisation avec Docker
-- [ ] Orchestration avec Kubernetes
-- [ ] Monitoring avec Spring Boot Actuator + Prometheus
-- [ ] Distributed Tracing avec Zipkin/Sleuth
-
----
-
-##  Auteur
-
-**Fatimazahra Massane**  
-Master SDIA — Université  
-*Projet réalisé en Octobre 2026*
-
----
-
-##  Ressources et références
-
-- [Spring Cloud Documentation](https://spring.io/projects/spring-cloud)
-- [Microservices Patterns](https://microservices.io/)
-- [Angular Documentation](https://angular.io/docs)
-- [OpenFeign GitHub](https://github.com/OpenFeign/feign)
-
----
-
-**© 2026 — Projet académique Master SDIA**
-
----
+**Projet académique — Master SDIA, ENSET Mohammedia**<br>
+**Étudiante : MASSANE Fatima-Zahra · Encadrant : Pr. Mohamed Youssfi**

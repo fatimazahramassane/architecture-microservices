@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 735" role="img" aria-label="Architecture de dépôt et de diffusion E-Bank">
+<defs><marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#15756e"/></marker></defs>
+<rect width="1170" height="735" fill="#f4f7fa"/>
+<g font-family="Segoe UI, sans-serif"><text x="40" y="60" font-size="32" font-weight="700" fill="#12345a">E-Bank  /  Dépôt et diffusion des événements</text>
+<path d="M260 165H330" fill="none" stroke="#15756e" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M550 165H620" fill="none" stroke="#15756e" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M840 165H910" fill="none" stroke="#15756e" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M260 325H330" fill="none" stroke="#15756e" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M550 325H620" fill="none" stroke="#15756e" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M730 280V210" fill="none" stroke="#15756e" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M440 370V440" fill="none" stroke="#15756e" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M840 185H875V325H910" fill="none" stroke="#15756e" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M1020 370V440" fill="none" stroke="#15756e" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M960 370V405H730V440" fill="none" stroke="#15756e" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M730 530V600" fill="none" stroke="#15756e" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M1020 530V600" fill="none" stroke="#15756e" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M70 210H20V485H40" fill="none" stroke="#15756e" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M150 600V570H290V200H330" fill="none" stroke="#15756e" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M440 600V565H585V190H620" fill="none" stroke="#15756e" stroke-width="2.5" marker-end="url(#end)"/>
+<g transform="translate(40,120)" text-anchor="middle"><rect width="220" height="90" rx="12" fill="#12345a"/><text x="110" y="37" font-size="20" font-weight="600" fill="white">Angular 19</text><text x="110" y="65" font-size="15" fill="#d3eafa">Port 4200</text></g>
+<g transform="translate(330,120)" text-anchor="middle"><rect width="220" height="90" rx="12" fill="#12345a"/><text x="110" y="37" font-size="20" font-weight="600" fill="white">API Gateway</text><text x="110" y="65" font-size="15" fill="#d3eafa">Spring Cloud</text></g>
+<g transform="translate(620,120)" text-anchor="middle"><rect width="220" height="90" rx="12" fill="#12345a"/><text x="110" y="37" font-size="20" font-weight="600" fill="white">Credit Service</text><text x="110" y="65" font-size="15" fill="#d3eafa">Validation et décision</text></g>
+<g transform="translate(910,120)" text-anchor="middle"><rect width="220" height="90" rx="12" fill="#12655f"/><text x="110" y="37" font-size="20" font-weight="600" fill="white">PostgreSQL</text><text x="110" y="65" font-size="15" fill="#d3eafa">credit + outbox</text></g>
+<g transform="translate(40,280)" text-anchor="middle"><rect width="220" height="90" rx="12" fill="#12345a"/><text x="110" y="37" font-size="20" font-weight="600" fill="white">Telegram</text><text x="110" y="65" font-size="15" fill="#d3eafa">Conversation privée</text></g>
+<g transform="translate(330,280)" text-anchor="middle"><rect width="220" height="90" rx="12" fill="#12345a"/><text x="110" y="37" font-size="20" font-weight="600" fill="white">Bot Python</text><text x="110" y="65" font-size="15" fill="#d3eafa">Confirmation</text></g>
+<g transform="translate(620,280)" text-anchor="middle"><rect width="220" height="90" rx="12" fill="#12345a"/><text x="110" y="37" font-size="20" font-weight="600" fill="white">Serveur MCP</text><text x="110" y="65" font-size="15" fill="#d3eafa">stdio</text></g>
+<g transform="translate(40,440)" text-anchor="middle"><rect width="220" height="90" rx="12" fill="#12345a"/><text x="110" y="37" font-size="20" font-weight="600" fill="white">Keycloak</text><text x="110" y="65" font-size="15" fill="#d3eafa">OIDC et PKCE</text></g>
+<g transform="translate(330,440)" text-anchor="middle"><rect width="220" height="90" rx="12" fill="#12345a"/><text x="110" y="37" font-size="20" font-weight="600" fill="white">Gemini</text><text x="110" y="65" font-size="15" fill="#d3eafa">Extraction</text></g>
+<g transform="translate(910,280)" text-anchor="middle"><rect width="220" height="90" rx="12" fill="#12345a"/><text x="110" y="37" font-size="20" font-weight="600" fill="white">Kafka KRaft</text><text x="110" y="65" font-size="15" fill="#d3eafa">credits.v1</text></g>
+<g transform="translate(910,440)" text-anchor="middle"><rect width="220" height="90" rx="12" fill="#12345a"/><text x="110" y="37" font-size="20" font-weight="600" fill="white">Notifications</text><text x="110" y="65" font-size="15" fill="#d3eafa">notification-v1</text></g>
+<g transform="translate(620,440)" text-anchor="middle"><rect width="220" height="90" rx="12" fill="#12345a"/><text x="110" y="37" font-size="20" font-weight="600" fill="white">Journal d’audit</text><text x="110" y="65" font-size="15" fill="#d3eafa">audit-v1</text></g>
+<g transform="translate(620,600)" text-anchor="middle"><rect width="220" height="90" rx="12" fill="#12655f"/><text x="110" y="37" font-size="20" font-weight="600" fill="white">PostgreSQL</text><text x="110" y="65" font-size="15" fill="#d3eafa">audit</text></g>
+<g transform="translate(910,600)" text-anchor="middle"><rect width="220" height="90" rx="12" fill="#12655f"/><text x="110" y="37" font-size="20" font-weight="600" fill="white">PostgreSQL</text><text x="110" y="65" font-size="15" fill="#d3eafa">notification</text></g>
+<g transform="translate(40,600)" text-anchor="middle"><rect width="220" height="90" rx="12" fill="#12345a"/><text x="110" y="37" font-size="20" font-weight="600" fill="white">Eureka</text><text x="110" y="65" font-size="15" fill="#d3eafa">Découverte</text></g>
+<g transform="translate(330,600)" text-anchor="middle"><rect width="220" height="90" rx="12" fill="#12345a"/><text x="110" y="37" font-size="20" font-weight="600" fill="white">Config Server</text><text x="110" y="65" font-size="15" fill="#d3eafa">Configuration native</text></g></g></svg>

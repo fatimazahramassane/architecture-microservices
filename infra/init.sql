@@ -1,0 +1,16 @@
+create user credit password 'credit-demo';
+create database credit owner credit;
+revoke connect on database credit from public;
+grant connect on database credit to credit;
+create user notification password 'notification-demo';
+create database notification owner notification;
+revoke connect on database notification from public;
+grant connect on database notification to notification;
+create user audit password 'audit-demo';
+create database audit owner audit;
+revoke connect on database audit from public;
+grant connect on database audit to audit;
+create user identity password 'identity-demo';
+create database identity owner identity;
+revoke connect on database identity from public;
+grant connect on database identity to identity;

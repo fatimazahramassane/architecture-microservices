@@ -15,7 +15,7 @@ public class GatewayServiceApplication {
         SpringApplication.run(GatewayServiceApplication.class, args);
     }
 
-    @Bean
+    @Bean @org.springframework.context.annotation.Profile("!ebank")
     public DiscoveryClientRouteDefinitionLocator dynamicRoutes(
             ReactiveDiscoveryClient rdc, DiscoveryLocatorProperties dlp
     ){
