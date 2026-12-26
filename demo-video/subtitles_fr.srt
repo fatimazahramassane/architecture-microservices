@@ -1,0 +1,63 @@
+1
+00:00:00,000 --> 00:00:08,000
+E-Bank — Architecture Microservices
+
+2
+00:00:03,000 --> 00:00:12,000
+MASSANE Fatima-Zahra · Master SDIA · ENSET Mohammedia
+
+3
+00:00:07,000 --> 00:00:15,000
+Encadré par le Pr. Mohamed Youssfi
+
+4
+00:00:15,000 --> 00:00:40,000
+Services réels : Angular · Keycloak · Gateway · crédit · Kafka · notifications · audit
+
+5
+00:00:40,000 --> 00:01:15,000
+Séquence 2 · Dépôt Angular authentifié. Confirmation explicite et référence réelle.
+
+6
+00:01:15,000 --> 00:02:45,000
+Séquence 3 · Association Telegram à usage unique, Gemini, confirmation et outil MCP.
+
+7
+00:02:45,000 --> 00:04:30,000
+Le chatbot retourne une référence réelle. Angular affiche la même demande.
+
+8
+00:04:30,000 --> 00:06:15,000
+Séquence 4 · Tableau conseiller, compteurs backend, délai moyen et filtre par période.
+
+9
+00:06:15,000 --> 00:07:30,000
+Le conseiller décide avec un motif obligatoire. Une décision ne peut être modifiée.
+
+10
+00:07:30,000 --> 00:08:45,000
+Séquence 5 · Kafka conserve les événements pendant l’arrêt du consommateur.
+
+11
+00:08:45,000 --> 00:10:00,000
+Au redémarrage, notification et audit consomment l’événement. Le rejeu ne crée pas de doublon.
+
+12
+00:10:00,000 --> 00:11:15,000
+Séquence 6 · Requête sans jeton refusée, rôles serveur et isolation des demandes.
+
+13
+00:11:15,000 --> 00:12:15,000
+Une conversation annulée avant confirmation ne crée aucun crédit.
+
+14
+00:12:15,000 --> 00:13:15,000
+Séquence 7 · Journal d’audit : acteurs, canaux, statuts, motifs et dates.
+
+15
+00:13:15,000 --> 00:14:00,000
+Séquence 8 · /status appelle get_my_credit_requests sur le vrai serveur MCP.
+
+16
+00:14:00,000 --> 00:14:30,000
+Architecture distribuée · sécurité Keycloak · Kafka · Gemini · MCP · idempotence

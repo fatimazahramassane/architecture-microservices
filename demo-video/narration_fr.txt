@@ -1,0 +1,17 @@
+E-Bank, architecture microservices. Projet de MASSANE Fatima-Zahra, Master SDIA à l’ENSET Mohammedia, encadré par le professeur Mohamed Youssfi.
+
+Le navigateur communique par la passerelle Spring Cloud. Keycloak vérifie l’identité et le rôle. PostgreSQL conserve les demandes et la boîte d’envoi. Kafka distribue les événements au service de notifications et au journal d’audit.
+
+Le client se connecte avec son compte de démonstration, saisit le montant et la durée, puis confirme le récapitulatif. Le service génère une référence et place la demande en attente.
+
+Depuis la session Angular, le client génère un code Telegram à usage unique. Le bot réel transmet ce code au service. Celui-ci vérifie le code et associe Telegram au sujet Keycloak du client.
+
+Gemini extrait le montant et la durée de la phrase en français. Le bot présente le récapitulatif. Après confirmation, il appelle create_credit_request sur le serveur MCP par stdio. L’outil retourne la référence du dossier réellement enregistré. get_my_credit_requests fournit le suivi du compte associé.
+
+Le conseiller consulte les demandes, les compteurs backend et le délai moyen. Il filtre la période puis accepte ou refuse un dossier avec un motif. Une seconde décision est refusée.
+
+Les événements de création et de décision sont écrits dans une outbox PostgreSQL, puis publiés dans Kafka. Après l’arrêt du consommateur, il reçoit les événements à son redémarrage. Leur rejeu conserve le même eventId. Les contraintes uniques empêchent les doublons.
+
+Le serveur vérifie les rôles et la propriété. Le client ne peut pas consulter les demandes d’un autre client ni ouvrir le tableau conseiller. Les appels sans authentification sont refusés.
+
+Le journal d’audit conserve la création et la décision avec leur acteur, canal, statut, motif et horodatage. E-Bank réunit Angular, Keycloak, Spring, PostgreSQL, Kafka, Gemini et MCP. Les références visibles sont celles produites par les services.

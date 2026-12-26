@@ -57,3 +57,10 @@ venv/
 .pytest_cache/
 .angular/
 *.log
+
+# Captures E-Bank locales, non publiées
+demo-video/sequences/
+demo-video/captures/
+demo-video/*.mp4
+demo-video/*.mkv
+demo-video/*.webm
