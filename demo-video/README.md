@@ -1,17 +1,16 @@
 # Enregistrement de démonstration E-Bank
 
-La capture et le MP4 restent sur le poste et sont exclus de Git. La capture du bureau Windows peut inclure Chrome et Telegram réel. Elle ne capture pas le microphone. FFmpeg portable provient de `target/qa-python` via `imageio-ffmpeg`.
+Les sources de capture et le MP4 final restent sur le poste et sont exclus de Git. Chrome est enregistré par Playwright. Telegram Desktop est capturé uniquement dans une région de l’écran correspondant au chat du bot. Le script refuse de démarrer si Telegram n’est pas au premier plan. FFmpeg portable provient de `target/qa-python` via `imageio-ffmpeg`.
 
-## Procédure
+## Enregistrement
 
-1. Démarrer le projet et le bot avec `.start.ps1` puis `.start.ps1 bot`.
-2. Attendre `.scriptshealth-check.ps1`.
-3. Fermer les fenêtres qui pourraient exposer des identifiants, des logs ou des conversations sans lien avec le bot.
-4. Vérifier la session Chrome et Telegram. Le compte client doit pouvoir utiliser le bot réel.
-5. Démarrer `.demo-videostart-capture.ps1`.
-6. Parcourir les séquences authentiques selon `narration_fr.txt`. Il faut inclure l’association par `/start CODE`, le vrai message, le récapitulatif, le bouton de confirmation, la référence Angular et `/status`.
-7. Terminer par `.demo-videostop-capture.ps1`, puis `.demo-videoinalize.ps1`.
+1. Démarrer le projet et le bot avec `./start.ps1`, puis `./start.ps1 bot`. Vérifier `./scripts/health-check.ps1`.
+2. Pour le titre et les parcours Angular, lancer `python -B demo-video/record_browser.py --name 01_client`. Exécuter le dépôt Angular réel, vérifier la référence et arrêter avec Ctrl+C dans la console. Le clip est `demo-video/sequences/01_client.webm`.
+3. Pour l’échange Telegram réel, afficher Telegram Desktop et le chat E-Bank Assistant au premier plan. Lancer `./demo-video/start-capture.ps1 -Name 02_telegram -Telegram`. Montrer le vrai parcours puis arrêter avec `./demo-video/stop-capture.ps1`. Le flux MPEG-TS local reste lisible après l’arrêt.
+4. Pour le conseiller, lancer `python -B demo-video/record_browser.py --name 03_conseiller`, se connecter avec `advisor1`, montrer les statistiques et traiter des demandes avec motif. Arrêter avec Ctrl+C.
+5. Ajouter les séquences réelles manquantes sous des noms ordonnés (`04_kafka.ts`, `05_securite.webm`, etc.). Ne montrer ni secrets, ni conversations sans lien avec le bot, ni QR de connexion.
+6. Ajuster les horaires de `subtitles_fr.srt` à la durée réelle, puis lancer `./demo-video/finalize.ps1`.
 
-L’enregistrement capture tout l’écran. Garder uniquement les fenêtres de démonstration à l’écran. Le SRT propose une chronologie cible. Si le parcours réel dure différemment, ajuster le SRT avant l’assemblage.
+## Sortie
 
-La narration écrite est fournie. Aucun audio ni musique n’est ajouté à la vidéo tant que la piste audio n’a pas été générée et vérifiée.
+Le MP4 final est sous-titré, exporté en 1920×1080 et sans musique. `narration_fr.txt` contient le texte d’accompagnement. Les fichiers vidéo originaux et les captures d’écran sont conservés localement. Ne publier aucun clip de démonstration sur GitHub.

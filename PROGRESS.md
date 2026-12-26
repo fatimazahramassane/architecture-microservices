@@ -29,3 +29,6 @@ Reprise et rejeu réussis après correction de Compose. Vérification indépenda
 
 Scénario F réussi après reprise. tests/recovery.py puis tests/check_replay.py ont confirmé la déduplication dans les bases des deux consommateurs après acquittement Kafka.
 Guide vidéo, sept diagrammes Mermaid, SVG, matrice A à I et projet de Pull Request rédigés. Validation Telegram depuis un téléphone encore requise.
+
+
+2026-12-26 — Capture locale : scripts de démarrage et d’arrêt FFmpeg limités au chat Telegram, sortie MPEG-TS et assemblage MKV/WebM/TS. Analyse PowerShell sans erreur et python -B demo-video/record_browser.py --help réussis. Aucune capture finale n’est validée à ce stade ; le chat Telegram doit être au premier plan pour enregistrer /status réellement.
