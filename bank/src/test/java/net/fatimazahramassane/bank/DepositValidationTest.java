@@ -37,6 +37,7 @@ class DepositValidationTest {
     void requiresConfirmationDurationAndRequestId() {
         rejects(new Deposit(BigDecimal.ONE, 12, ID, false), "confirmed");
         rejects(new Deposit(BigDecimal.ONE, 0, ID, true), "durationMonths");
+        rejects(new Deposit(BigDecimal.ONE, -12, ID, true), "durationMonths");
         rejects(new Deposit(BigDecimal.ONE, 12, null, true), "requestId");
     }
 

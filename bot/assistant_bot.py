@@ -14,7 +14,11 @@ from telegram import InlineKeyboardButton as Button, InlineKeyboardMarkup as Key
 from telegram.ext import Application, CallbackQueryHandler, MessageHandler, filters
 
 from backend import bank
-from dialog import Draft, sanitize
+from dialog import Draft, negative_number_in, sanitize
+
+
+class InvalidCreditTerms(ValueError):
+    pass
 
 logging.disable(logging.CRITICAL)
 labels = {"PENDING": "En attente", "ACCEPTED": "Acceptée", "REFUSED": "Refusée"}
@@ -43,6 +47,8 @@ async def tool(binding, draft=None, key=None):
 
 
 async def extract(text, draft):
+    if negative_number_in(text):
+        raise InvalidCreditTerms("Valeur négative détectée")
     text = sanitize(text)
     if not text:
         raise ValueError()
@@ -110,6 +116,9 @@ async def handle(update, context):
         else:
             try:
                 data = await extract(text, draft)
+            except InvalidCreditTerms:
+                state.clear()
+                return await send("Montant ou durée négative refusé. Indiquez des valeurs strictement positives.")
             except Exception:
                 return await send("Analyse Gemini indisponible. Reformulez ou réessayez plus tard.")
         if data.get("status") is True:

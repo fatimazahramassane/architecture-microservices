@@ -1,6 +1,7 @@
 import os
 from mcp.server.fastmcp import FastMCP
 from backend import bank
+from dialog import valid_amount, valid_months
 
 server = FastMCP("E-Bank")
 headers = {"Binding": os.environ["BINDING"]}
@@ -9,6 +10,8 @@ headers = {"Binding": os.environ["BINDING"]}
 @server.tool()
 async def create_credit_request(amount: float, durationMonths: int) -> dict:
     """Déposer uniquement le devis confirmé de la session."""
+    if not valid_amount(amount) or not valid_months(durationMonths):
+        raise ValueError("Montant ou durée invalide")
     if (not os.getenv("CONFIRMED_ID") or str(amount) != os.environ["AMOUNT"]
             or str(durationMonths) != os.environ["MONTHS"]):
         raise ValueError("Confirmation requise")

@@ -4,6 +4,23 @@ from dataclasses import dataclass
 from decimal import Decimal
 
 
+def negative_number_in(text):
+    return re.search(r"(?<![\w])[−-]\s*\d+(?:[.,]\d+)?", text) is not None
+
+
+def valid_amount(amount):
+    try:
+        value = Decimal(str(amount))
+        return (value.is_finite() and Decimal(0) < value < Decimal("10000000000000")
+                and value.as_tuple().exponent >= -2)
+    except Exception:
+        return False
+
+
+def valid_months(months):
+    return type(months) is int and 0 < months <= 2147483647
+
+
 @dataclass
 class Draft:
     binding: str
@@ -15,12 +32,13 @@ class Draft:
         if self.confirmation:
             return "Confirmez avec le bouton ou utilisez /cancel."
         if amount is not None:
-            n = Decimal(str(amount))
-            if not n.is_finite() or not 0 < n < 10**13 or n.as_tuple().exponent < -2:
+            if not valid_amount(amount):
+                self.amount = None
                 return "Montant incorrect. Indiquez un montant positif en DH."
-            self.amount = float(n)
+            self.amount = float(Decimal(str(amount)))
         if months is not None:
-            if type(months) is not int or not 0 < months <= 2147483647:
+            if not valid_months(months):
+                self.months = None
                 return "Indiquez une durée entière positive en mois."
             self.months = months
         if not self.amount:
