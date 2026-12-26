@@ -130,8 +130,6 @@ Pour arrêter les composants de cette pile :
 
 Les commandes et résultats vérifiés sont décrits dans [docs/TESTS.md](docs/TESTS.md) et [PROGRESS.md](PROGRESS.md). Pour les scénarios manuels, la matrice de couverture et les limites connues, consulter [docs/REQUIREMENTS_TRACEABILITY.md](docs/REQUIREMENTS_TRACEABILITY.md).
 
-Le montage MP4 de démonstration et les sources vidéo restent locaux et ne sont pas inclus dans Git. Le déroulé est disponible dans [docs/DEMO_VIDEO.md](docs/DEMO_VIDEO.md) ; le texte de narration se trouve dans `demo-video/narration_fr.txt` sur le poste où la vidéo a été produite.
-
 ## Documentation
 
 - [Guide d’installation et de démonstration](EBANK.md)
@@ -139,7 +137,6 @@ Le montage MP4 de démonstration et les sources vidéo restent locaux et ne sont
 - [API HTTP et outils MCP](docs/API.md)
 - [Exigences et traçabilité](docs/REQUIREMENTS_TRACEABILITY.md)
 - [Tests et résultats](docs/TESTS.md)
-- [Scénario vidéo](docs/DEMO_VIDEO.md)
 - [Questions de soutenance](docs/QUESTIONS_REPONSES.md)
 
 ## Structure du dépôt
